@@ -8,7 +8,7 @@ from rest_framework.views import APIView
 from rest_framework.viewsets import ModelViewSet
 
 from orders.models import Order
-from orders.permissions import IsOrderByBuyerOrAdmin
+from orders.permissions import IsOrderByBuyerOrAdmin, IsOrderItemByBuyerOrAdmin
 from payment.models import Payment
 from payment.permissions import (
     DoesOrderHaveAddress,
@@ -66,6 +66,7 @@ class StripeCheckoutSessionCreateAPIView(APIView):
     """
 
     permission_classes = (
+        IsOrderItemByBuyerOrAdmin,
         IsPaymentForOrderNotCompleted,
         DoesOrderHaveAddress,
     )
